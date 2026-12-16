@@ -16,6 +16,9 @@ class MainActivity : Activity() {
 
     companion object {
         private const val REQUEST_CALL_SCREENING = 1001
+
+        // Set by LockActivity after the entry code is accepted. Cleared when the app goes to the background.
+        var sessionUnlocked = false
     }
 
     private lateinit var input: EditText
@@ -59,8 +62,19 @@ class MainActivity : Activity() {
 
     override fun onResume() {
         super.onResume()
+        // Without the entry code this screen is never shown: go to the lock screen instead.
+        if (!sessionUnlocked) {
+            startActivity(Intent(this, LockActivity::class.java))
+            finish()
+            return
+        }
         hiddenBox.isChecked = BlockList.blocksHidden(this)
         refresh()
+    }
+
+    override fun onStop() {
+        super.onStop()
+        if (!isChangingConfigurations) sessionUnlocked = false
     }
 
     // Result of the call screening role request (Android 10 and later).
