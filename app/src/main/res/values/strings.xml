@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">סינון שיחות</string>
+    <string name="role_button">הפעלת סינון שיחות (הרשאה לאפליקציה)</string>
+    <string name="block_hidden">לחסום שיחות עם מספר חסוי</string>
+    <string name="hint_number">מספר טלפון לחסימה</string>
+    <string name="add_button">הוספה לרשימת החסימה</string>
+    <string name="list_hint">מספרים חסומים (לחיצה ארוכה על מספר להסרה)</string>
+    <string name="toast_role_ok">סינון השיחות פעיל</string>
+    <string name="toast_role_missing">סינון השיחות לא הופעל. אפשר לנסות שוב מהכפתור.</string>
+    <string name="toast_role_unavailable">המכשיר לא תומך בסינון שיחות דרך אפליקציה (נדרש אנדרואיד 10 ומעלה).</string>
+</resources>
